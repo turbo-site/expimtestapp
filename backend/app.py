@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -8,6 +9,28 @@ from routes.includes.operationRoutes import router as operation_router
 from routes.includes.stateRoutes import router as state_router
 from services.fifoService import InsufficientStockError
 from services.stateService import seedIfEmpty
+
+DEFAULT_CORS_ORIGINS = [
+    'http://127.0.0.1:5173',
+    'http://localhost:5173',
+    'http://127.0.0.1:5174',
+    'http://localhost:5174',
+    'http://127.0.0.1:8080',
+    'http://localhost:8080',
+]
+
+
+def resolveCorsOrigins():
+    """
+    Возвращает список разрешённых CORS-источников из окружения или дефолта.
+
+    @returns {list[str]}
+    """
+    raw_origins = os.environ.get('CORS_ORIGINS', '').strip()
+    if not raw_origins:
+        return DEFAULT_CORS_ORIGINS
+
+    return [origin.strip() for origin in raw_origins.split(',') if origin.strip()]
 
 
 @asynccontextmanager
@@ -26,7 +49,7 @@ app = FastAPI(title='EXPIM Analytics API', lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['http://127.0.0.1:5173', 'http://localhost:5173', 'http://127.0.0.1:5174', 'http://localhost:5174'],
+    allow_origins=resolveCorsOrigins(),
     allow_methods=['*'],
     allow_headers=['*'],
 )

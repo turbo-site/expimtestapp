@@ -1,0 +1,15 @@
+.git
+.gitignore
+.DS_Store
+.vscode
+.idea
+node_modules
+dist
+dist-ssr
+backend/.venv
+backend/data
+backend/tests/*.sqlite
+**/__pycache__
+.pytest_cache
+*.log
+*.local

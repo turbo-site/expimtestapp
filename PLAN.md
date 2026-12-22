@@ -62,6 +62,7 @@
 ## Этап 6. Проектная документация и сдача
 
 - [x] Созданы и синхронизированы `AGENTS.md`, `SPEC.md`, `PLAN.md`.
+- [x] Настроен запуск через Docker (`docker-compose.yml`, `docker/api.Dockerfile`, `docker/web.Dockerfile`, `docker/nginx.conf`, `.dockerignore`).
 - [x] Актуализированы `README.md`, `docs/ARCHITECTURE.md` и `docs/ANSWERS.md`.
 
 ---

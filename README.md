@@ -4,6 +4,33 @@
 
 ## Быстрый старт
 
+### Вариант 1. Запуск через Docker (рекомендуется)
+
+Требуются только Docker и Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+После запуска:
+- **Дашборд:** `http://localhost:8080`
+- **API / Swagger:** `http://localhost:8001/docs` (и через proxy на `http://localhost:8080/api/health`)
+
+Остановка контейнеров:
+
+```bash
+docker compose down          # остановить с сохранением SQLite volume
+docker compose down -v       # остановить и очистить том базы данных
+```
+
+При занятых портах их можно переопределить:
+
+```bash
+WEB_PORT=8081 API_PORT=8002 docker compose up --build
+```
+
+### Вариант 2. Локальный запуск без Docker
+
 1. Запуск Python API и SQLite (терминал 1):
 
 ```bash

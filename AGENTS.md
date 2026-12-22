@@ -26,7 +26,9 @@
 | Тестирование | Vitest 5 (JS-сервисы) + pytest / TestClient (Python-сервисы и HTTP API) | Двойная страховка расчётов FIFO и отчётных метрик |
 | Деньги и даты | Целые копейки (`*_kop`), даты `YYYY-MM-DD`, периоды `[from, to]` включительно | Исключение погрешностей `float` и однозначная сортировка по датам |
 
-В рамках прототипа осознанно не добавляются ORM, авторизация, Docker-оркестрация и прямые вызовы API маркетплейсов.
+| Контейнеризация | Docker + Docker Compose (`docker/api.Dockerfile`, `docker/web.Dockerfile`, Nginx) | Запуск одной командой `docker compose up --build`, прокси `/api` и том под SQLite |
+
+В рамках прототипа осознанно не добавляются ORM, авторизация и прямые вызовы API маркетплейсов.
 
 ---
 
@@ -37,6 +39,8 @@ AGENTS.md                            правила разработки и ин
 SPEC.md                              спецификация данных, API, UI и эталонных цифр
 PLAN.md                              этапы реализации и статусы задач
 README.md                            быстрый старт и обзор возможностей
+docker-compose.yml                   оркестрация сервисов api (FastAPI) и web (Nginx)
+docker/                              api.Dockerfile, web.Dockerfile, nginx.conf
 docs/
   ARCHITECTURE.md                    архитектура модуля, ER/Flowchart, интеграции
   ANSWERS.md                         эксплуатация, производительность, развитие
@@ -78,7 +82,10 @@ tests/
 ## 4. Команды разработки (macOS / Linux)
 
 ```bash
-# Подготовка и запуск Python API (порт 8001)
+# Запуск в Docker (UI на :8080, API на :8001)
+docker compose up --build
+
+# Подготовка и запуск Python API локально (порт 8001)
 python3 -m venv backend/.venv
 backend/.venv/bin/pip install -r backend/requirements.txt
 npm run api
