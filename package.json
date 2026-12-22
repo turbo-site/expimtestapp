@@ -1,0 +1,25 @@
+{
+  "name": "expimtestapp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "api": "backend/.venv/bin/python -m uvicorn app:app --app-dir backend --host 127.0.0.1 --port 8001",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:api": "cd backend && .venv/bin/pytest"
+  },
+  "dependencies": {
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

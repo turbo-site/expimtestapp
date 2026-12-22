@@ -1,0 +1,42 @@
+SEED_DATA = {
+    'products': [
+        {'id': 1, 'sku': 'MUG-450', 'name': 'Термокружка 450 мл'},
+        {'id': 2, 'sku': 'ORG-CBL', 'name': 'Органайзер для кабелей'},
+        {'id': 3, 'sku': 'TWL-SET', 'name': 'Набор кухонных полотенец'},
+    ],
+    'listings': [
+        {'id': 1, 'product_id': 1, 'marketplace': 'ozon', 'external_sku': 'OZ-MUG-450'},
+        {'id': 2, 'product_id': 1, 'marketplace': 'wb', 'external_sku': 'WB-MUG-450'},
+        {'id': 3, 'product_id': 2, 'marketplace': 'ozon', 'external_sku': 'OZ-ORG-CBL'},
+        {'id': 4, 'product_id': 2, 'marketplace': 'wb', 'external_sku': 'WB-ORG-CBL'},
+        {'id': 5, 'product_id': 3, 'marketplace': 'ozon', 'external_sku': 'OZ-TWL-SET'},
+        {'id': 6, 'product_id': 3, 'marketplace': 'wb', 'external_sku': 'WB-TWL-SET'},
+    ],
+    'purchases': [
+        {'id': 1, 'product_id': 1, 'purchase_date': '2026-11-12', 'qty': 4, 'unit_cost_kop': 42000, 'doc_no': 'ПН-114'},
+        {'id': 2, 'product_id': 2, 'purchase_date': '2026-11-15', 'qty': 10, 'unit_cost_kop': 18000, 'doc_no': 'ПН-118'},
+        {'id': 3, 'product_id': 1, 'purchase_date': '2026-11-18', 'qty': 6, 'unit_cost_kop': 45500, 'doc_no': 'ПН-121'},
+        {'id': 4, 'product_id': 3, 'purchase_date': '2026-11-20', 'qty': 8, 'unit_cost_kop': 31000, 'doc_no': 'ПН-125'},
+    ],
+    'sales': [
+        {'id': 1, 'product_id': 1, 'marketplace': 'ozon', 'sale_date': '2026-11-22', 'qty': 5, 'unit_price_kop': 99000},
+        {'id': 2, 'product_id': 2, 'marketplace': 'ozon', 'sale_date': '2026-11-24', 'qty': 3, 'unit_price_kop': 49000},
+        {'id': 3, 'product_id': 1, 'marketplace': 'wb', 'sale_date': '2026-11-25', 'qty': 2, 'unit_price_kop': 109000},
+        {'id': 4, 'product_id': 3, 'marketplace': 'wb', 'sale_date': '2026-11-28', 'qty': 2, 'unit_price_kop': 79000},
+    ],
+    'expenses': [
+        {'id': 1, 'sale_id': 1, 'kind': 'commission', 'amount_kop': 74300},
+        {'id': 2, 'sale_id': 1, 'kind': 'logistics', 'amount_kop': 18000},
+        {'id': 3, 'sale_id': 1, 'kind': 'ads', 'amount_kop': 25000},
+        {'id': 4, 'sale_id': 2, 'kind': 'commission', 'amount_kop': 22100},
+        {'id': 5, 'sale_id': 2, 'kind': 'logistics', 'amount_kop': 7500},
+        {'id': 6, 'sale_id': 2, 'kind': 'ads', 'amount_kop': 6000},
+        {'id': 7, 'sale_id': 3, 'kind': 'commission', 'amount_kop': 31500},
+        {'id': 8, 'sale_id': 3, 'kind': 'logistics', 'amount_kop': 9000},
+        {'id': 9, 'sale_id': 3, 'kind': 'ads', 'amount_kop': 12000},
+        {'id': 10, 'sale_id': 4, 'kind': 'commission', 'amount_kop': 23700},
+        {'id': 11, 'sale_id': 4, 'kind': 'logistics', 'amount_kop': 11000},
+        {'id': 12, 'sale_id': 4, 'kind': 'ads', 'amount_kop': 8000},
+        {'id': 13, 'sale_id': 4, 'kind': 'other', 'amount_kop': 4000},
+    ],
+}
